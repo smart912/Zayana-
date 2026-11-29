@@ -43,7 +43,7 @@ Night in Nizwa, a huge ancient split boulder beside a small old mud-brick mosque
 
 ### 3 | 0:16 | البيت وقت الفجر
 ```
-Dawn inside an Omani mud-brick house courtyard, soft blue morning light, palm-trunk roof beams. [SHEIKH] adjusts the kumma of [NASSER] while [BROTHER] and another small boy wait. The Sheikh says calmly in Omani Arabic: "يلا يا عيال، المعلم ما يحب اللي يتأخر." Nasser answers: "إن شاء الله يا أبوي." [سطر الستايل]
+Dawn inside an Omani mud-brick house courtyard, soft blue morning light, palm-trunk roof beams. [SHEIKH] adjusts the kumma of [NASSER] while [BROTHER] and another small boy wait. The Sheikh says calmly in Omani Arabic: "يلا يا أولادي، المعلم ما يحب اللي يتأخر." Nasser answers: "إن شاء الله يا أبوي." [سطر الستايل]
 ```
 
 ### 4 | 0:24 | أم ناصر والتمر
