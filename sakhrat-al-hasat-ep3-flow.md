@@ -110,7 +110,7 @@ Late morning in a narrow mud-brick alley of Nizwa. Sheikh Abdullah, 55, grey bea
 
 ### المقطع 19 | «وين ناصر؟»
 ```
-At the carved wooden door of the mud-brick house, Umm Nasser, Omani woman, 45, dark red traditional Omani dress with gold embroidery, black headscarf with face visible, sees her husband Sheikh Abdullah, 55, grey beard, coming back alone and bareheaded. Her smile fades and she asks in a shaking voice in Omani Arabic: "وين ناصر يا شيخ؟ وين ولدي؟" He lowers his head in silence. Cinematic realistic, 9:16 vertical, 1800s Nizwa Oman, film grain, no text, no subtitles, no music.
+At the carved wooden door of the mud-brick house, Umm Nasser, Omani woman, 45, dark red traditional Omani dress with gold embroidery, black headscarf with face visible, sees her husband Sheikh Abdullah, 55, grey beard, coming back alone and bareheaded. Her smile fades and she asks in a shaking voice in Omani Arabic: "وين ناصر يا شيخ؟ وين ولدي؟" He lowers his head, then answers with a heavy broken voice: "ناصر... اندفن بشرّ عمله." She covers her mouth in shock. Cinematic realistic, 9:16 vertical, 1800s Nizwa Oman, film grain, no text, no subtitles, no music.
 ```
 
 ### المقطع 20 | الكمّة
