@@ -125,7 +125,7 @@ Present day, night. The same huge ancient boulder, weathered by centuries, still
 
 ### المقطع 22 | أم غدفة: الختام
 ```
-Umm Ghadfa, a young Omani woman in her late 20s, warm light-tan skin, dark brown eyes, soft round face, wearing a large wrapped deep purple headscarf with red, gold and orange patterns and a black dress with gold-embroidered cuffs, sits at a dark wooden desk in a cozy podcast studio with a black microphone, glowing brass lantern and a red ON AIR light. Warm low golden light, cinematic, 9:16 vertical. She smiles warmly into the camera and says in Omani Arabic: "سِمَعْتُوا بِهَالسَّالْفَة قَبْل؟ اكْتُبُوا لِي... وتَابْعُوا زيان وضِيفُوهَا، عَلَشَان مَا تِفُوتْكُم الحِكَايَة الجَايَة."
+Umm Ghadfa, a young Omani woman in her late 20s, warm light-tan skin, dark brown eyes, soft round face, wearing a large wrapped deep purple headscarf with red, gold and orange patterns and a black dress with gold-embroidered cuffs, sits at a dark wooden desk in a cozy podcast studio with a black microphone, glowing brass lantern and a red ON AIR light. Warm low golden light, cinematic, 9:16 vertical. She smiles warmly into the camera and says in Omani Arabic: "سِمَعْتُوا بِهَالسَّالْفَة قَبْل؟ اكْتُبُوا لِي... وتَابْعُوا زَيَان وضِيفُوهَا، عَلَشَان مَا تِفُوتْكُم الحِكَايَة الجَايَة."
 ```
 
 ---
