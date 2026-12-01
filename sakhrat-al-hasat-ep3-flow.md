@@ -9,7 +9,7 @@
 - بدون موسيقى من Flow.
 - الكلام 14 كلمة بالأكثر في كل مقطع.
 
-**قاعدة مهمة:** ما نعرض ناصر داخل الصخرة أبداً، ولا أي عنف. لحظة الإطباق نشوفها على وجه الأب بس.
+**قاعدة مهمة:** بدون أي عنف أو دم. المقطع 16 يعرض الصخرة وهي تنغلق على ناصر من برا، وينقطع المشهد لحظة ما تنقفل، وما يبان أي أذى.
 
 **أم غدفة تطلع 3 مرات:**
 - **المقطع 1:** ترحب وتذكّر باللي صار.
@@ -95,7 +95,7 @@ Nasser, slim Omani boy, 16, white kumma, seen from behind, steps into the softly
 
 ### المقطع 16 | الإطباق
 ```
-Close-up on the face of Sheikh Abdullah, 55, grey beard, bareheaded, tears running down, as he raises his trembling hand. Behind him, out of focus, the two halves of the boulder close together with a deep heavy rumble, a burst of dust fills the air, then complete silence. The camera stays on the father's face only. No people visible inside the rock, no violence. Cinematic realistic, 9:16 vertical, 1800s Oman, film grain, no text, no subtitles, no music.
+Wide shot from outside the split boulder in morning fog, soft warm light glowing from inside the gap. Nasser, slim Omani boy, 16, off-white dishdasha, white kumma, stands inside the gap holding the white-and-brown turban, turning back toward the camera with a confused frightened face. Sheikh Abdullah, 55, grey beard, bareheaded, tears running down, stands in the foreground and raises his trembling hand. The two giant halves of the boulder slowly slide toward each other with a deep heavy rumble, the glowing light narrows to a thin line around Nasser and disappears as the rock closes completely, a burst of dust fills the air, then complete silence. No injury shown, no blood. Cinematic realistic, 9:16 vertical, 1800s Oman, film grain, no text, no subtitles, no music.
 ```
 
 ### المقطع 17 | بكاء الأب
