@@ -30,6 +30,33 @@ def R(x, y, w, h, r=0, rot=0):
     return f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}" rx="{f(r)}"{t}/>'
 
 
+def waves_d(y, x0=-150, x1=1150, amp=38, period=120, bottom=1300):
+    d = f"M{x0},{y}"
+    x = x0
+    while x < x1:
+        d += f" Q{x+period/4},{y-amp} {x+period/2},{y} Q{x+3*period/4},{y+amp*0.4} {x+period},{y}"
+        x += period
+    return d + f" L{x},{bottom} L{x0},{bottom}Z"
+
+
+def tufts_d(cx, cy, rx, ry, n, depth, a0=-90):
+    """Fur outline: swept, pointed tufts around an ellipse."""
+    step = 2 * math.pi / n
+    def pt(a, k):
+        return cx + (rx + depth * k) * math.cos(a), cy + (ry + depth * k) * math.sin(a)
+    a = math.radians(a0)
+    x, y = pt(a, 0)
+    d = f"M{f(x)},{f(y)}"
+    for i in range(n):
+        ai = a + i * step
+        c1 = pt(ai + 0.15 * step, 0.75)
+        tip = pt(ai + 0.7 * step, 1.0)
+        c2 = pt(ai + 0.95 * step, 0.2)
+        nx = pt(ai + step, 0)
+        d += f" Q{f(c1[0])},{f(c1[1])} {f(tip[0])},{f(tip[1])} Q{f(c2[0])},{f(c2[1])} {f(nx[0])},{f(nx[1])}"
+    return d + "Z"
+
+
 def scallop_d(cx, cy, rx, ry, n, bulge=1.0, start=-90):
     pts = []
     for i in range(n):
@@ -166,10 +193,14 @@ class Canvas:
         self.line(f"M{f(x-s)},{f(y)} Q{f(x)},{f(y-s*0.9)} {f(x+s)},{f(y)}", self.DW * 1.2)
 
     def cheeks(self, cx, y, dx, rx=30, ry=18):
+        if getattr(self, "STYLE2", True):
+            return
         self.draw(E(cx - dx, y, rx, ry), "pink", self.DW)
         self.draw(E(cx + dx, y, rx, ry), "pink", self.DW)
 
     def mouth(self, cx, my, kind="w", s=1.0):
+        if getattr(self, "STYLE2", True) and kind in ("w", "smile"):
+            kind, s = "open", s * 0.85
         if kind == "w":
             self.line(f"M{f(cx-30*s)},{f(my)} Q{f(cx-15*s)},{f(my+24*s)} {f(cx)},{f(my)} Q{f(cx+15*s)},{f(my+24*s)} {f(cx+30*s)},{f(my)}")
         elif kind == "smile":
@@ -533,7 +564,7 @@ def hippo(c):
     c.draw(R(515, 600, 30, 30, 6), "white", c.DW * 0.8)
     c.face(500, 345, sp=78, er=(28, 36), nose=None, mouth="none", cdy=140, cdx=180)
     # water
-    c.draw(P("M90,860 Q150,820 210,860 T330,860 T450,860 T570,860 T690,860 T810,860 T910,860 L910,975 L90,975Z"), "water")
+    c.draw(P(waves_d(860)), "water")
     c.line("M170,920 Q210,900 250,920 M680,915 Q720,895 760,915 M430,940 Q470,920 510,940", c.DW * 0.8)
     c.draw(C(250, 780, 22), "white", c.DW * 0.8)
     c.draw(C(800, 760, 15), "white", c.DW * 0.8)
@@ -659,7 +690,7 @@ def penguin(c):
 
 
 def owl(c):
-    c.tube("M70,890 L930,890", 46, "branch")
+    c.tube("M-150,890 L1150,890", 46, "branch")
     c.draw(E(140, 860, 36, 18, -30), "leaf", c.DW)
     c.draw(E(860, 860, 36, 18, 30), "leaf", c.DW)
     for sx in (-1, 1):
@@ -696,7 +727,7 @@ def duckling(c):
     c.face(420, 410, sp=80, er=(28, 36), nose=None, mouth="none", cdy=70, cdx=130)
     c.draw(E(420, 495, 82, 34), "extra")
     c.line("M355,495 Q420,512 485,495", c.DW * 0.8)
-    c.draw(P("M90,830 Q150,795 210,830 T330,830 T450,830 T570,830 T690,830 T810,830 T930,830 L930,975 L90,975Z"), "water")
+    c.draw(P(waves_d(830)), "water")
     c.line("M170,900 Q210,880 250,900 M640,900 Q680,880 720,900 M400,935 Q440,915 480,935", c.DW * 0.8)
     c.draw(C(850, 740, 18), "white", c.DW * 0.8)
     c.draw(C(880, 690, 11), "white", c.DW * 0.8)
@@ -816,11 +847,10 @@ def turtle(c):
     for x in (200, 860):
         for k in range(3):
             c.line(f"M{x+k*16-16},{880} Q{x+k*16-10},{850} {x+k*16-4},{830}", c.DW * 0.8)
-    c.line("M60,880 L940,880", c.DW * 0.8)
 
 
 def dolphin(c):
-    c.draw(P("M90,800 Q150,760 210,800 T330,800 T450,800 T570,800 T690,800 T810,800 T930,800 L930,975 L90,975Z"), "water")
+    c.draw(P(waves_d(800)), "water")
     c.line("M160,880 Q200,860 240,880 M560,880 Q600,860 640,880 M360,930 Q400,910 440,930 M760,930 Q800,910 840,930", c.DW * 0.8)
     c.draw(P("M610,290 C620,220 650,180 700,170 C690,230 690,270 700,310Z"))
     c.draw(P("M760,640 C760,690 730,720 690,740 C740,760 790,750 820,720 C850,760 890,770 930,760 "

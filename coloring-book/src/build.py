@@ -6,7 +6,8 @@ import math
 import os
 import random
 
-from art import ANIMALS, Canvas, C, E, P, R, draw_animal, heart_d, scallop_d, star_d
+from art import Canvas, C, E, P, R, heart_d, scallop_d, star_d, waves_d
+from art2 import ANIMALS, draw_animal
 import art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -140,14 +141,120 @@ def banner(c, name, y=905):
     c.out.append(f'<path d="{text_d(name, 425, y + size * 0.36, size, ls=2)}" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>')
 
 
+def grass(c, x, y, s=1.0):
+    for dx, h, lean in ((-14, 30, -10), (-4, 44, -3), (8, 38, 6), (18, 26, 12)):
+        c.line(f"M{x+dx*s:.1f},{y} Q{x+(dx+lean*0.3)*s:.1f},{y-h*0.6*s:.1f} {x+(dx+lean)*s:.1f},{y-h*s:.1f}", 3.6)
+
+
+def stone(c, x, y, s=1.0):
+    c.draw(P(f"M{x-34*s},{y} C{x-34*s},{y-26*s} {x-6*s},{y-30*s} {x+8*s},{y-22*s} C{x+30*s},{y-26*s} {x+38*s},{y-8*s} {x+36*s},{y} Z"), "white", 4)
+    c.draw(E(x + 26 * s, y - 2 * s, 16 * s, 10 * s), "white", 3.5)
+
+
+def bush(c, x, y, s=1.0):
+    c.union([C(x - 40 * s, y - 20 * s, 34 * s), C(x, y - 40 * s, 42 * s), C(x + 42 * s, y - 22 * s, 32 * s),
+             R(x - 74 * s, y - 24 * s, 148 * s, 24 * s, 4)], "white", 4)
+    c.line(f"M{x-74*s:.0f},{y} L{x+74*s:.0f},{y}", 4)
+
+
+def tree(c):
+    c.tube("M120,1100 C125,900 105,700 130,420", 70, "white", 4.5)
+    c.union([C(70, 330, 95), C(170, 250, 100), C(250, 330, 80), C(140, 400, 80)], "white", 4.5)
+    for (x, y, r) in ((90, 300, -30), (190, 240, 20), (230, 330, 40), (130, 380, -10)):
+        c.line(f"M{x-18},{y+10} Q{x},{y-10} {x+20},{y-4}", 3.2)
+
+
+def sky(c, i, sun=False):
+    sets = [((150, 135, 1.0), (680, 115, 0.75)), ((690, 130, 1.0), (165, 110, 0.7)),
+            ((420, 110, 0.9), (720, 170, 0.6)), ((160, 120, 0.85), (560, 100, 0.65))]
+    for x, y, sc in sets[i % len(sets)]:
+        deco(c, "cloud", x, y, sc)
+    if sun:
+        deco(c, "sun", 730, 130, 0.9)
+
+
+def meadow(c, i, bushes=True):
+    rnd = random.Random(i * 13 + 5)
+    if bushes and i % 3 == 0:
+        bush(c, 120, 870, 0.9)
+    if bushes and i % 3 == 1:
+        bush(c, 735, 880, 0.8)
+    spots = [(100, 900), (760, 915), (230, 1000), (610, 1010), (420, 1015)]
+    if bushes and i % 3 == 0:
+        spots[0] = (250, 905)
+    if bushes and i % 3 == 1:
+        spots[1] = (600, 915)
+    for x, y in spots:
+        grass(c, x + rnd.uniform(-15, 15), y, rnd.uniform(0.9, 1.25))
+    stone(c, 690, 990, 1.0)
+    stone(c, 150, 985, 0.8)
+
+
+SCENES = {
+    "Baby Giraffe": "tree", "Bunny": "meadow", "Hippopotamus": "water", "Duckling": "water", "Dolphin": "water",
+    "Octopus": "sea", "Owl": "night", "Penguin": "snow", "Baby Camel": "desert", "Butterfly": "flowers",
+    "Turtle": "meadow", "Chick": "farm", "Cow": "farm", "Sheep": "farm", "Pony": "farm",
+}
+
+
+def fence(c, x0, x1, y=820):
+    for x in range(x0, x1 + 1, 70):
+        c.draw(P(f"M{x-14},{y+130} L{x-14},{y} L{x},{y-18} L{x+14},{y} L{x+14},{y+130}Z"), "white", 4)
+    c.draw(R(x0 - 30, y + 25, x1 - x0 + 60, 22, 4), "white", 4)
+    c.draw(R(x0 - 30, y + 80, x1 - x0 + 60, 22, 4), "white", 4)
+
+
 def coloring_page(i, name, fn):
     c = Canvas({"line": INK, "ink": INK}, sw=4.5, dw=3.5)
-    frame(c)
-    deco_set = SPECIAL.get(name, DEFAULT_SETS[i % len(DEFAULT_SETS)])
-    for k, x, y, s in deco_set + BOTTOM:
-        deco(c, k, x, y, s)
-    c.out.append(f'<g transform="translate(85 92) scale(0.68)">{draw_animal(fn)}</g>')
-    banner(c, name)
+    kind = SCENES.get(name, "meadow")
+    c.clip_begin(R(47, 47, 756, 1006, 40))
+    # background
+    if kind == "tree":
+        tree(c)
+        deco(c, "cloud", 650, 120, 0.85)
+    elif kind == "night":
+        deco(c, "moon", 140, 150, 1.1)
+        for x, y, s in ((720, 120, 0.9), (780, 240, 0.6), (300, 110, 0.55), (90, 330, 0.6), (600, 90, 0.5)):
+            deco(c, "star", x, y, s)
+    elif kind == "snow":
+        c.draw(P("M-20,900 C200,840 600,860 900,880 L900,1100 L-20,1100Z"), "white", 4.5)
+        for x, y, s in ((120, 130, 1.4), (740, 140, 1.4), (90, 360, 1.0), (770, 360, 1.0), (100, 620, 1.1),
+                        (750, 620, 1.1), (420, 100, 1.0), (250, 990, 1.0), (620, 1000, 1.0)):
+            deco(c, "snow", x, y, s)
+    elif kind == "desert":
+        deco(c, "sun", 720, 140, 1.0)
+        deco(c, "cloud", 160, 130, 0.8)
+        c.line("M-20,940 C150,890 300,900 420,950 C550,900 700,890 900,940", 4)
+        deco(c, "cactus", 110, 840, 1.0)
+        deco(c, "cactus", 760, 990, 0.7)
+    elif kind == "sea":
+        for x in (95, 760):
+            c.tube(f"M{x},1100 C{x-30},1000 {x+30},930 {x},850 C{x-25},790 {x+20},740 {x},690", 34, "white", 4)
+        c.draw(P("M-20,960 C200,930 600,940 900,960 L900,1100 L-20,1100Z"), "white", 4.5)
+        deco(c, "star", 640, 1010, 0.9)
+        c.draw(P("M220,1010 Q250,970 280,1010Z"), "white", 4)
+        for x, y, s in ((120, 150, 1.2), (170, 240, 0.8), (730, 130, 1.0), (690, 220, 0.6)):
+            deco(c, "bubble", x, y, s)
+    elif kind == "water":
+        sky(c, i, sun=True)
+    elif kind == "flowers":
+        sky(c, i)
+        for x, h, col in ((110, 170, 0), (230, 120, 1), (620, 130, 0), (750, 180, 1)):
+            c.line(f"M{x},1060 Q{x+12},{1000-h/2} {x},{960-h}", 4)
+            c.draw(E(x + 18, 1000 - h / 2, 22, 10, -30), "white", 3.5)
+            deco(c, "flower", x, 950 - h, 1.2)
+        for x in (330, 480):
+            grass(c, x, 1010, 1.2)
+    elif kind == "farm":
+        sky(c, i, sun=(i % 2 == 0))
+        fence(c, 70, 210 if name != "Chick" else 280, 760)
+        meadow(c, i, bushes=False)
+    else:
+        sky(c, i, sun=(i % 4 == 2))
+        meadow(c, i, bushes=name not in ("Bunny",))
+    c.out.append(f'<g transform="translate(70 175) scale(0.72)">{draw_animal(fn)}</g>')
+    c.clip_end()
+    c.draw(R(45, 45, 760, 1010, 40), "none", 5)
     return c.svg()
 
 
