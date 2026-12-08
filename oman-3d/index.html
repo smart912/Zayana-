@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عُمان ثلاثية الأبعاد · خريطة زيانه</title>
+<style>
+  :root {
+    --sand: #f6efe2; --ink: #2b2118; --muted: #7a6a58; --gold: #c9a227;
+    --red: #c8102e; --green: #1f8a4c; --card: rgba(255, 251, 243, .94);
+    --heritage: #b5651d; --nature: #1f8a4c; --tourism: #1f6fb2; --new: #c8102e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d2b3e;
+    font-family: "Tajawal", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; color: var(--ink); }
+  #scene { position: fixed; inset: 0; }
+  #labels { position: fixed; inset: 0; pointer-events: none; direction: ltr; }
+  #labels .lbl { direction: rtl; }
+
+  .lbl { font-size: 13px; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 10px;
+    background: rgba(20, 14, 8, .55); white-space: nowrap; text-shadow: 0 1px 2px #000; transition: opacity .3s; }
+  .lbl.gov { font-size: 15px; border: 1px solid rgba(255,255,255,.35); }
+  .lbl.place { font-size: 12px; font-weight: 600; background: rgba(255,251,243,.92); color: var(--ink); text-shadow: none;
+    border-right: 4px solid var(--c); transform: translateY(-14px); }
+  .lbl.place.active { background: var(--c); color: #fff; }
+
+  header { position: fixed; top: 12px; right: 12px; left: 12px; display: flex; gap: 10px; align-items: center; pointer-events: none; }
+  header > * { pointer-events: auto; }
+  .brand { display: flex; align-items: center; gap: 8px; background: var(--card); padding: 6px 14px 6px 8px;
+    border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .brand img { width: 34px; height: 52px; object-fit: cover; object-position: top; }
+  .brand b { font-size: 16px; } .brand small { display: block; color: var(--muted); font-size: 11px; }
+  .crumbs { display: flex; gap: 4px; background: var(--card); padding: 6px 10px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .crumbs button { border: 0; background: none; font: inherit; font-size: 14px; cursor: pointer; color: var(--red); padding: 2px 4px; }
+  .crumbs button:last-child { color: var(--ink); font-weight: 700; cursor: default; }
+  .crumbs span { color: var(--muted); }
+  #search { margin-inline-start: auto; width: min(260px, 40vw); border: 0; border-radius: 999px; padding: 10px 16px;
+    font: inherit; background: var(--card); box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  #results { position: fixed; top: 64px; left: 12px; width: min(300px, 80vw); max-height: 50vh; overflow: auto;
+    background: var(--card); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; }
+  #results button { display: block; width: 100%; text-align: right; border: 0; background: none; padding: 9px 14px; font: inherit; cursor: pointer; }
+  #results button:hover { background: #efe3cc; } #results small { color: var(--muted); }
+
+  #panel { position: fixed; top: 76px; right: 12px; bottom: 12px; width: min(360px, calc(100vw - 24px));
+    background: var(--card); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; flex-direction: column;
+    overflow: hidden; transition: transform .35s ease; }
+  #panel.collapsed { transform: translateY(calc(100% - 52px)); }
+  .phead { padding: 14px 18px 10px; border-bottom: 1px solid #eadcc2; background: linear-gradient(135deg, #fff8ea, #f3e5c8); position: relative; }
+  .phead h2 { margin: 0 0 4px; font-size: 20px; }
+  .phead p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .phead .toggle { position: absolute; left: 12px; top: 12px; border: 0; background: #fff; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 18px 0; }
+  .chip { border: 1px solid #e0cfae; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--c, var(--ink)); color: #fff; border-color: transparent; }
+  .chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-inline-end: 4px; }
+  .chip.on i { background: #fff; }
+  #list { overflow: auto; padding: 10px 12px 16px; flex: 1; }
+  .item { display: block; width: 100%; text-align: right; border: 0; background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    font: inherit; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); border-right: 5px solid var(--c, var(--gold)); transition: transform .15s; }
+  .item:hover, .item.active { transform: translateX(-4px); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+  .item b { font-size: 15px; } .item .meta { float: left; font-size: 11px; color: var(--muted); }
+  .item p { margin: 4px 0 0; font-size: 13px; color: #4b3d30; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 11px; color: #fff; background: var(--c); border-radius: 6px; padding: 0 6px; margin-inline-start: 6px; }
+  .note { font-size: 11px; color: var(--muted); padding: 8px 18px 12px; border-top: 1px solid #eadcc2; line-height: 1.6; }
+  .note a { color: var(--red); }
+  #tip { position: fixed; pointer-events: none; background: rgba(20,14,8,.85); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 13px; display: none; }
+  #hint { position: fixed; bottom: 16px; left: 16px; color: #fff; font-size: 12px; opacity: .75; max-width: 40vw; }
+  @media (max-width: 700px) {
+    #panel { top: auto; height: 46vh; } .phead .toggle { display: block; }
+    .brand small, #hint { display: none; } .crumbs { order: 3; }
+    header { flex-wrap: wrap; }
+  }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<div id="labels"></div>
+
+<header>
+  <div class="brand"><img src="zayana.svg" alt="زيانه"><div><b>عُمان ثلاثية الأبعاد</b><small>جولة مع زيانه في المحافظات والولايات</small></div></div>
+  <nav class="crumbs" id="crumbs"></nav>
+  <input id="search" type="search" placeholder="ابحث عن ولاية أو مكان… مثلاً: جبل شمس" autocomplete="off">
+</header>
+<div id="results"></div>
+
+<aside id="panel">
+  <div class="phead"><button class="toggle" id="toggle" aria-label="إظهار/إخفاء">▾</button><h2 id="ptitle"></h2><p id="pabout"></p></div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="note" id="note"></div>
+</aside>
+<div id="tip"></div>
+<div id="hint">اسحب عشان تدوّر الخريطة · عجلة الماوس للتقريب · اضغط على أي منطقة عشان تدخلها</div>
+
+<script src="data/geo.js"></script>
+<script src="data/places.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
