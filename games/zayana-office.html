@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب زيانه</title>
+<meta name="claude:search" content="مكتب تفاعلي مرسوم فيه زيانه المديرة وأربعة موظفين بلبس عماني: مبرمج ومصممة وكاتب وباحثة. تضغط على أي موظف وتعطيه مهمة، فيروح لمكتب المديرة ويرجع يشتغل وتطلع فقاعات تبين خطواته، ثم يسلّم النتيجة في صندوق التسليم. فيه اجتماع للفريق واستراحة قهوة. شبيه بألعاب المكاتب الافتراضية ومكاتب وكلاء الذكاء الاصطناعي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap">
+<style>
+/* VOICE: playful and warm, like a children's picture book about a busy little office.
+   IDEA: a dollhouse cut-away of an Omani office: wall with Jebel Akhdar window, majlis rug, coffee corner.
+   PICTURE: the room itself, with walking chibi staff whose speech bubbles show what each one is doing.
+   COLOUR and TYPE: sand floor, Omani red and green, gold accent; Lalezar titles, Baloo Bhaijaan 2 body.
+   LAYOUT: modest title, the room large, then the selected person's card with task form, deliveries and log. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf3e4,#1b120c);--ink:light-dark(#2a1a12,#f6e9d6);--soft:light-dark(#7a5a44,#c9ad8f);
+  --card:light-dark(#fffaf0,#2a1d14);--line:light-dark(#ead6b6,#4a3626);
+  --red:#c8102e;--green:#0f8a43;--gold:#e3a72f;
+  --sky1:light-dark(#8fd3f4,#14204a);--sky2:light-dark(#fdebc8,#3b2f5e);--sun:light-dark(#ffd54a,#f4f0d8);
+  --night:light-dark(transparent,rgba(20,18,60,.28));
+  --display:"Lalezar","Baloo Bhaijaan 2",Tahoma,sans-serif;--body:"Baloo Bhaijaan 2",Tahoma,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px) 40px}
+header{display:flex;align-items:end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:400 clamp(32px,6vw,48px)/1.05 var(--display);margin:0;color:var(--red)}
+.sub{margin:4px 0 0;color:var(--soft)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 16px var(--body);cursor:pointer;border-radius:14px;border:2px solid var(--ink);min-height:44px;padding:6px 16px;background:var(--card);color:var(--ink)}
+button:focus-visible,.who:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+.bar button{box-shadow:0 3px 0 var(--ink)}.bar button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.room{position:relative;aspect-ratio:16/10;container-type:inline-size;border-radius:22px;overflow:hidden;border:3px solid var(--ink);box-shadow:0 8px 0 var(--line);--cw:8cqw;user-select:none}
+@media(max-width:600px){.room{aspect-ratio:4/3;--cw:10.5cqw}}
+.room>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.room::after{content:"";position:absolute;inset:0;background:var(--night);pointer-events:none;z-index:2000}
+.who{position:absolute;width:var(--cw);aspect-ratio:60/84;transform:translate(-50%,-100%);background:none;border:0;padding:0;min-height:0;border-radius:0;cursor:pointer}
+.who svg{width:100%;height:100%;display:block;overflow:visible}
+.who.flip svg{transform:scaleX(-1)}
+.who.walking svg{animation:bob .3s infinite alternate ease-in-out}
+.who.working svg{animation:type .45s infinite alternate ease-in-out}
+.who.sel::before{content:"";position:absolute;left:-12%;right:-12%;bottom:-6%;height:16%;border:3px solid var(--gold);border-radius:50%}
+@keyframes bob{to{transform:translateY(-5%)}}@keyframes type{to{transform:translateY(-2%) rotate(-1.5deg)}}
+.who.flip.walking svg{animation-name:bobf}@keyframes bobf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-5%)}}
+.bub{position:absolute;bottom:104%;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:.18s;background:#fffaf0;color:#2a1a12;border:2px solid #2a1a12;border-radius:12px;padding:3px 9px;font:700 clamp(11px,1.5cqw,14px)/1.35 var(--body);width:max-content;max-width:min(170px,34cqw);text-align:center;pointer-events:none}
+.bub.show{opacity:1;transform:translateX(-50%) scale(1)}
+.bub.l{left:0;transform:scale(.6)}.bub.l.show{transform:none}.bub.r{left:auto;right:0;transform:scale(.6)}.bub.r.show{transform:none}
+.prog{position:absolute;left:10%;right:10%;top:-9%;height:5px;border-radius:3px;background:#0003;overflow:hidden;opacity:0}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.who.working .prog{opacity:1}
+.prop{position:absolute;transform:translateX(-50%);pointer-events:none}
+.prop svg{width:100%;height:auto;display:block}
+.plate{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:#fffaf0;color:#2a1a12;border:1.5px solid #5b3a22;border-radius:6px;padding:0 6px;font:700 clamp(10px,1.4cqw,13px)/1.5 var(--body);white-space:nowrap;display:flex;gap:4px;align-items:center}
+.plate b{width:.6em;height:.6em;border-radius:50%;background:#9a8a7a}
+.plate b.busy{background:var(--gold)}.plate b.ok{background:var(--green)}
+.note{font-size:13px;color:var(--soft);margin:12px 2px 0}
+.side{display:grid;gap:14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.box h2{font:400 24px/1.1 var(--display);margin:0 0 10px;color:var(--green)}
+.who-head{display:flex;gap:12px;align-items:center}
+.who-head .av{width:56px;flex:none}
+.who-head h3{margin:0;font:400 26px/1.1 var(--display)}
+.role{color:var(--soft);font-size:15px}
+.pill{display:inline-block;margin-top:2px;font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;background:var(--line)}
+.stats{display:flex;gap:16px;margin:10px 0;font-size:15px}.stats strong{font-size:20px}
+label{display:block;font-weight:700;margin:6px 0 4px}
+textarea{width:100%;font:16px/1.5 var(--body);border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:70px}
+textarea:focus-visible{outline:3px solid var(--gold);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips button{font-size:14px;font-weight:500;min-height:36px;padding:2px 12px;border-width:1.5px;border-radius:99px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.out{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto}
+.out li{border-inline-start:4px solid var(--gold);padding:4px 10px;background:var(--bg);border-radius:8px}
+.out .t{font-weight:700}.out .m{font-size:13px;color:var(--soft)}
+.empty{color:var(--soft);margin:0}
+.log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:3px}
+.log time{color:var(--soft);margin-inline-end:6px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.who svg{animation:none!important}.bub,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>مكتب زيانه</h1>
+    <p class="sub">اضغط على أي موظف، عطه مهمة، وشوفه يشتغل.</p>
+  </div>
+  <div class="bar">
+    <button id="bMeet" type="button">اجتماع الفريق</button>
+    <button id="bCoffee" type="button">استراحة قهوة</button>
+    <button id="bRand" type="button">مهمة عشوائية</button>
+  </div>
+</header>
+<div class="main">
+  <div>
+    <div class="room" id="room">
+      <svg class="bg" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+          <pattern id="tile" width="80" height="50" patternUnits="userSpaceOnUse"><rect width="80" height="50" fill="#e8c48f"/><path d="M0 0H80M0 0V50" stroke="#d4a86b" stroke-width="2"/><rect x="34" y="19" width="12" height="12" transform="rotate(45 40 25)" fill="#ddb57b"/></pattern>
+          <pattern id="frieze" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#0f8a43"/><path d="M0 22L10 4L20 22Z" fill="#e3a72f"/><path d="M20 22L30 4L40 22Z" fill="#c8102e"/></pattern>
+          <pattern id="rugp" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#b3122c"/><path d="M18 4L32 18L18 32L4 18Z" fill="none" stroke="#e3a72f" stroke-width="2.5"/><circle cx="18" cy="18" r="3" fill="#0f8a43"/></pattern>
+        </defs>
+        <rect width="1000" height="625" fill="url(#tile)"/>
+        <rect width="1000" height="132" fill="#f3d9ab"/>
+        <rect y="132" width="1000" height="22" fill="url(#frieze)"/>
+        <rect y="154" width="1000" height="10" fill="#000" opacity=".1"/>
+        <g transform="translate(570 18)">
+          <rect width="300" height="100" rx="10" fill="#fffaf0" stroke="#5b3a22" stroke-width="5"/>
+          <rect x="10" y="10" width="280" height="80" rx="4" fill="url(#sky)"/>
+          <circle cx="235" cy="38" r="14" fill="var(--sun)"/>
+          <path d="M10 90L70 42L110 66L170 26L230 70L260 54L290 72V90Z" fill="#6b8f5a"/>
+          <path d="M10 90L60 66L120 80L190 58L290 84V90Z" fill="#4c7445"/>
+          <path d="M150 10V90" stroke="#5b3a22" stroke-width="5"/>
+        </g>
+        <g transform="translate(40 30)">
+          <rect width="230" height="92" rx="6" fill="#8a5a36"/>
+          <rect x="8" y="8" width="214" height="34" fill="#6b4326"/><rect x="8" y="50" width="214" height="34" fill="#6b4326"/>
+          <g fill="#c8102e"><rect x="16" y="12" width="12" height="30"/><rect x="62" y="16" width="12" height="26" fill="#e3a72f"/><rect x="120" y="54" width="14" height="30"/><rect x="176" y="12" width="12" height="30" fill="#0f8a43"/></g>
+          <g fill="#0f8a43"><rect x="30" y="14" width="10" height="28"/><rect x="138" y="58" width="10" height="26" fill="#e3a72f"/><rect x="190" y="16" width="14" height="26" fill="#2f6db3"/></g>
+          <path d="M80 84Q86 60 100 70Q96 84 80 84Z" fill="#4c7445"/>
+        </g>
+        <g transform="translate(930 150)">
+          <path d="M-30 70h60l-8 60h-44z" fill="#c8102e"/><rect x="-34" y="62" width="68" height="12" rx="4" fill="#e3a72f"/>
+          <path d="M0 64C-40 30-46 0-20-20C-10 10 0 30 0 64ZM0 64C40 30 50-6 24-24C14 8 4 30 0 64ZM0 64C-6 30-4 0 4-40C14 0 8 30 0 64Z" fill="#3f8a4a"/>
+        </g>
+        <rect x="335" y="380" width="330" height="170" rx="16" fill="#e3a72f"/>
+        <rect x="347" y="392" width="306" height="146" rx="10" fill="url(#rugp)"/>
+        <ellipse cx="500" cy="607" rx="70" ry="12" fill="#000" opacity=".07"/>
+      </svg>
+    </div>
+    <p class="note">نسخة تجريبية: الموظفين هنا يشتغلون بسيناريو جاهز، وما في ذكاء اصطناعي حقيقي وراهم. الخطوة الجاية نربط كل موظف بوكيل Claude حقيقي.</p>
+  </div>
+  <div class="side">
+    <section class="box" id="card" aria-live="polite"></section>
+    <section class="box"><h2>صندوق التسليم</h2><ul class="out" id="out"></ul><p class="empty" id="outEmpty">لسه ما في تسليمات. اختر موظف وعطه مهمة.</p></section>
+    <section class="box"><h2>سجل المكتب</h2><ul class="log" id="log"></ul></section>
+  </div>
+</div>
+</div>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const skin='#e8b68c';
+const STAFF=[
+ {id:'z',name:'زيانه',role:'المديرة',f:1,robe:'#c8102e',hem:'#2f6db3',trim:'#e3a72f',scarf:'#0f8a43',desk:[50,36],tikka:1,
+  idle:['الله يعطيكم العافية يا شباب','منو يبغى قهوة؟','شغل اليوم ماشي تمام']},
+ {id:'s',name:'سالم',role:'المبرمج',robe:'#f6f2ea',hem:'#e9e2d4',trim:'#c8102e',cap:'#fff',desk:[19,60],
+  steps:['يقرا المطلوب','يكتب الكود','يجرّب ويصلّح','يرتّب ويسلّم'],
+  tasks:['صفحة ترحيب لمشروع زيانه','لعبة صغيرة للأطفال','إصلاح زر ما يشتغل'],
+  idle:['الكود نظيف اليوم','وين الشاحن حقي؟','بس هالسطر وأخلص'],
+  res:t=>`جهّزت «${t}»: كتبت الكود، جربته على الجوال والكمبيوتر، وصلّحت خطأين صغار. كله شغّال.`},
+ {id:'m',name:'ميثاء',role:'المصممة',f:1,robe:'#7b4bb3',hem:'#e3a72f',trim:'#f4c84a',scarf:'#d9457a',desk:[81,60],
+  steps:['تجمع أفكار','ترسم مسودة','تختار الألوان','تلمّع التصميم'],
+  tasks:['شعار لمقهى في مطرح','ملصق لليوم الوطني','ألوان لتطبيق جديد'],
+  idle:['هالدرجة من الأحمر تجنن','أحتاج إلهام… والقهوة','خط جديد عجبني'],
+  res:t=>`خلصت «${t}»: ٣ مسودات، اخترت الأحلى بألوان دافية مثل غروب مطرح، وجهّزتها بمقاسين.`},
+ {id:'k',name:'خالد',role:'كاتب المحتوى',robe:'#f6f2ea',hem:'#e9e2d4',trim:'#2f6db3',cap:'#2f6db3',desk:[19,92],
+  steps:['يفكر بالعنوان','يكتب المسودة','يراجع اللغة','يضبط الخاتمة'],
+  tasks:['منشور انستقرام عن الحلوى العمانية','رسالة ترحيب للعملاء','قصة قصيرة للأطفال'],
+  idle:['عندي عنوان ولا أروع','الكلمة الحلوة تفتح القلوب','شوي وأخلص الفقرة'],
+  res:t=>`كتبت «${t}»: عنوان يشد، ثلاث فقرات قصيرة، وخاتمة فيها دعوة للتفاعل. راجعت الإملاء مرتين.`},
+ {id:'h',name:'شمسة',role:'الباحثة',f:1,robe:'#e0792b',hem:'#0f8a43',trim:'#fff3c4',scarf:'#1f7a7a',desk:[81,92],
+  steps:['تدوّر في المصادر','تقارن المعلومات','تتأكد من الأرقام','تكتب الملخص'],
+  tasks:['أفضل أوقات زيارة الجبل الأخضر','مقارنة بين ٣ برامج تصميم','أفكار مشاريع صغيرة'],
+  idle:['لقيت مصدر ممتاز','الأرقام لازم تتأكد','خلني أدوّر أكثر'],
+  res:t=>`بحثت عن «${t}»: جمعت ٥ مصادر، قارنت بينها، وطلعت بملخص من ٤ نقاط مع أهم الأرقام.`}
+];
+const room=document.getElementById('room');
+const Z=STAFF[0];
+const MEET={z:[50,60],s:[39,70],m:[61,70],k:[39,93],h:[61,93]};
+const CAFE={z:[24,44],s:[5,46],m:[13,49],k:[19,52],h:[9,55]};
+const RECV={s:[41,49],m:[59,49],k:[37,52],h:[63,52]};
+let selected=Z,event=null;
+
+function fig(o){
+  const face=o.f?`<path d="M13 31Q13 9 30 9Q47 9 47 31L49 47Q30 41 11 47Z" fill="${o.scarf}"/><circle cx="30" cy="29" r="11" fill="${skin}"/><path d="M19 25Q30 13 41 25" fill="none" stroke="${o.trim}" stroke-width="3"/>${o.scarf==='#0f8a43'?'<g fill="#fff"><circle cx="17" cy="38" r="1.6"/><circle cx="44" cy="36" r="1.6"/><circle cx="21" cy="17" r="1.4"/></g><g stroke-width="2.4"><path d="M12 46v6" stroke="#c8102e"/><path d="M16 45v6" stroke="#e3a72f"/><path d="M44 45v6" stroke="#2f6db3"/><path d="M48 46v6" stroke="#c8102e"/></g>':''}`
+   :`<circle cx="30" cy="28" r="12.5" fill="${skin}"/><path d="M16.5 25Q16.5 10 30 10Q43.5 10 43.5 25Z" fill="${o.cap}"/><path d="M17.5 22H42.5" stroke="${o.trim}" stroke-width="2.2" stroke-dasharray="2.5 2"/>`;
+  return `<svg viewBox="0 0 60 84" aria-hidden="true"><ellipse cx="30" cy="81" rx="17" ry="3.5" fill="#000" opacity=".2"/>
+  <rect x="10" y="46" width="7" height="20" rx="3.5" fill="${o.robe}" transform="rotate(14 13 46)"/><rect x="43" y="46" width="7" height="20" rx="3.5" fill="${o.robe}" transform="rotate(-14 47 46)"/>
+  <circle cx="9" cy="66" r="3.4" fill="${skin}"/><circle cx="51" cy="66" r="3.4" fill="${skin}"/>
+  <path d="M17 43Q30 38 43 43L48 79Q30 83 12 79Z" fill="${o.robe}" stroke="#0002"/><path d="M12.6 75Q30 79 47.4 75L48 79Q30 83 12 79Z" fill="${o.hem}"/>
+  ${o.f?`<path d="M24 42L30 55L36 42" fill="none" stroke="${o.trim}" stroke-width="2.6"/>`:`<path d="M30 43V58" stroke="${o.trim}" stroke-width="1.8"/><circle cx="30" cy="59" r="2" fill="${o.trim}"/>`}
+  ${face}${o.tikka?'<circle cx="30" cy="19.5" r="2" fill="#e3a72f"/>':''}
+  <circle cx="25.5" cy="29" r="1.8" fill="#2a1a12"/><circle cx="34.5" cy="29" r="1.8" fill="#2a1a12"/>
+  <circle cx="22" cy="33" r="2" fill="#f08a8a" opacity=".5"/><circle cx="38" cy="33" r="2" fill="#f08a8a" opacity=".5"/>
+  <path d="M26.5 33.5Q30 36.5 33.5 33.5" fill="none" stroke="#2a1a12" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+}
+function desk(x,y,w,label,id,big){
+  const d=document.createElement('div');d.className='prop';
+  d.style.cssText=`left:${x}%;top:calc(${y}% - var(--cw)*.62);width:calc(var(--cw)*${big?2.5:2.1});z-index:${y*10+5}`;
+  d.innerHTML=`<svg viewBox="0 0 160 74"><rect x="0" y="0" width="160" height="22" rx="5" fill="#c98f4a"/><rect x="0" y="18" width="160" height="50" rx="5" fill="#8a5a36"/><rect x="8" y="26" width="144" height="34" rx="4" fill="#7a4d2c"/><ellipse cx="80" cy="70" rx="76" ry="4" fill="#000" opacity=".15"/>
+  <rect x="${big?44:52}" y="-14" width="56" height="30" rx="3" fill="#3b4652"/><rect x="${big?44:52}" y="12" width="56" height="6" rx="2" fill="#56626e"/><circle cx="${big?72:80}" cy="0" r="4" fill="#e3a72f"/>${big?'<rect x="112" y="-6" width="18" height="16" rx="3" fill="#fffaf0"/><path d="M130 0q8 0 6 8" fill="none" stroke="#fffaf0" stroke-width="3"/>':''}</svg>
+  <span class="plate"><b id="dot-${id}"></b>${esc(label)}</span>`;
+  room.appendChild(d);
+}
+function prop(x,y,w,z,svg){const d=document.createElement('div');d.className='prop';d.style.cssText=`left:${x}%;top:${y}%;width:calc(var(--cw)*${w});z-index:${z}`;d.innerHTML=svg;room.appendChild(d)}
+prop(50,66,2.6,705,`<svg viewBox="0 0 200 60"><ellipse cx="100" cy="52" rx="96" ry="7" fill="#000" opacity=".15"/><rect x="6" y="6" width="188" height="20" rx="8" fill="#c98f4a"/><rect x="16" y="24" width="168" height="24" rx="4" fill="#8a5a36"/><path d="M60 6q10-14 20 0" fill="#e3a72f"/><circle cx="130" cy="10" r="7" fill="#6b3b1c"/><circle cx="144" cy="12" r="6" fill="#6b3b1c"/></svg>`);
+prop(13,23,1.9,240,`<svg viewBox="0 0 150 100"><rect x="4" y="44" width="142" height="52" rx="6" fill="#8a5a36"/><rect x="0" y="36" width="150" height="14" rx="5" fill="#c98f4a"/><path d="M40 36V6h10l12 8v10l12 12Z" fill="#e3a72f"/><path d="M40 10q-16 2-14 22" fill="none" stroke="#e3a72f" stroke-width="5"/><path d="M62 14l20-8" stroke="#e3a72f" stroke-width="5"/><ellipse cx="108" cy="34" rx="22" ry="5" fill="#fffaf0"/><g fill="#6b3b1c"><ellipse cx="100" cy="30" rx="5" ry="3"/><ellipse cx="112" cy="30" rx="5" ry="3"/><ellipse cx="106" cy="26" rx="5" ry="3"/></g><rect x="20" y="58" width="110" height="6" rx="3" fill="#e3a72f"/></svg>`);
+
+for(const e of STAFF){
+  desk(e.desk[0],e.desk[1],0,e.name,e.id,e===Z);
+  const b=document.createElement('button');b.type='button';b.className='who';
+  b.setAttribute('aria-label',`${e.name}، ${e.role}`);
+  b.innerHTML=fig(e)+`<span class="prog"><i></i></span><span class="bub"></span>`;
+  b.addEventListener('click',()=>select(e));
+  room.appendChild(b);
+  Object.assign(e,{el:b,bub:b.querySelector('.bub'),bar:b.querySelector('.prog i'),x:0,y:0,pending:0,done:0,status:'فاضي',chain:Promise.resolve(),away:false});
+  place(e,e.desk[0],e.desk[1]-.3);
+}
+function place(e,x,y){e.x=x;e.y=y;e.el.style.transition='none';e.el.style.left=x+'%';e.el.style.top=y+'%';e.el.style.zIndex=Math.round(y*10)}
+function walk(e,x,y){
+  const d=RM?0:Math.max(300,Math.hypot(x-e.x,(y-e.y)*.62)*38);
+  e.el.classList.toggle('flip',x>e.x);e.el.classList.add('walking');
+  e.el.style.zIndex=Math.round(Math.max(y,e.y)*10);
+  e.el.style.transition=`left ${d}ms linear, top ${d}ms linear`;
+  e.el.style.left=x+'%';e.el.style.top=y+'%';
+  e.x=x;e.y=y;
+  return sleep(d+30).then(()=>{e.el.classList.remove('walking');e.el.style.zIndex=Math.round(y*10)});
+}
+function home(e){return walk(e,e.desk[0],e.desk[1]-.3)}
+function say(e,t,ms=2300){
+  clearTimeout(e.bt);e.bub.textContent=t;
+  e.bub.className='bub'+(e.x<26?' l':e.x>74?' r':'');
+  void e.bub.offsetWidth;e.bub.classList.add('show');
+  e.bt=setTimeout(()=>e.bub.classList.remove('show'),ms);
+}
+function setStatus(e,s,k){e.status=s;const d=document.getElementById('dot-'+e.id);if(d)d.className=k||'';if(selected===e)renderCard()}
+const now=()=>new Date().toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});
+function log(t){const l=document.getElementById('log');const li=document.createElement('li');li.innerHTML=`<time>${now()}</time>`;li.append(t);l.prepend(li);while(l.children.length>8)l.lastChild.remove()}
+
+function assign(e,t){
+  t=t.trim();if(!t)return;
+  e.pending++;log(`زيانه عطت ${e.name} مهمة: ${t}`);
+  if(selected===e)renderCard();
+  e.chain=e.chain.then(()=>doTask(e,t)).catch(err=>console.error(err));
+}
+async function doTask(e,t){
+  while(e.away)await sleep(400);
+  setStatus(e,'رايح لزيانه','busy');
+  await walk(e,...RECV[e.id]);
+  say(e,'أبشري يا زيانه!',1600);await sleep(900);
+  say(Z,'الله يعطيك العافية',1600);await sleep(1300);
+  await home(e);
+  e.el.classList.add('working');
+  for(let i=0;i<e.steps.length;i++){
+    setStatus(e,e.steps[i],'busy');say(e,e.steps[i]+'…',2200);
+    e.bar.style.width=((i+1)/e.steps.length*100)+'%';
+    await sleep(RM?900:2400);
+  }
+  e.el.classList.remove('working');e.bar.style.width='0';
+  e.done++;e.pending--;say(e,'خلصت!',1800);
+  setStatus(e,e.pending?'عنده مهام في الانتظار':'فاضي','ok');
+  deliver(e,t);log(`${e.name} سلّم: ${t}`);
+}
+function deliver(e,t){
+  document.getElementById('outEmpty').hidden=true;
+  const li=document.createElement('li');
+  li.innerHTML=`<div class="t">${esc(e.name)} · ${esc(t)}</div><div>${esc(e.res(t))}</div><div class="m">${now()}</div>`;
+  document.getElementById('out').prepend(li);
+}
+
+async function gather(kind){
+  if(event)return;
+  const spots=kind==='meet'?MEET:CAFE;
+  const team=STAFF.filter(e=>e===Z||!e.pending);
+  STAFF.filter(e=>e!==Z&&e.pending).forEach(e=>say(e,'مشغول، بلحق عليكم',2000));
+  if(team.length<2){say(Z,'الكل مشغول، نخليها بعدين',2000);return}
+  event=kind;let release;const done=new Promise(r=>release=r);
+  for(const e of team){e.away=true;setStatus(e,kind==='meet'?'في الاجتماع':'يتقهوى');
+    e.chain=e.chain.then(async()=>{await walk(e,...spots[e.id]);await done;await home(e);e.away=false;setStatus(e,'فاضي')})}
+  log(kind==='meet'?'بدا اجتماع الفريق':'استراحة قهوة وتمر');
+  await sleep(RM?600:2600);
+  if(kind==='meet'){
+    say(Z,'هلا بالفريق! نراجع شغل اليوم',2600);await sleep(2800);
+    for(const e of team)if(e!==Z){say(e,e.done?`خلصت ${e.done} ${e.done>2?'مهام':'مهمة'}`:'جاهز لأي مهمة',2000);await sleep(1600)}
+    say(Z,'كفو عليكم، يلا على الشغل',2200);
+  }else{
+    say(Z,'تفضلوا القهوة والتمر',2200);await sleep(2000);
+    for(const e of team)if(e!==Z){say(e,pick(['تسلمين','الله يسلمك','قهوة ولا أطيب','هيل وزعفران!']),1800);await sleep(1200)}
+    await sleep(1600);
+  }
+  await sleep(1800);release();event=null;
+}
+function randomTask(){
+  const free=STAFF.filter(e=>e!==Z&&!e.pending);
+  const e=pick(free.length?free:STAFF.slice(1));
+  select(e);assign(e,pick(e.tasks));
+}
+
+function select(e){
+  if(selected)selected.el.classList.remove('sel');
+  selected=e;e.el.classList.add('sel');renderCard();
+}
+function renderCard(){
+  const e=selected,c=document.getElementById('card');
+  const keep=document.getElementById('task');const draft=keep&&keep.dataset.for===e.id?keep.value:'';
+  const head=`<div class="who-head"><div class="av">${fig(e)}</div><div><h3>${esc(e.name)}</h3><div class="role">${esc(e.role)}</div><span class="pill">${esc(e.status)}</span></div></div>`;
+  if(e===Z){
+    c.innerHTML=head+`<p>زيانه توزع الشغل وتتابع الفريق. اختر أي موظف من المكتب عشان تعطيه مهمة، أو خلّها تجمع الفريق.</p>
+    <div class="stats"><span>مهام منجزة<br><strong>${STAFF.reduce((a,s)=>a+s.done,0)}</strong></span><span>في الشغل الحين<br><strong>${STAFF.reduce((a,s)=>a+s.pending,0)}</strong></span></div>
+    <div class="row"><button type="button" class="go" data-a="meet">اجتماع الفريق</button><button type="button" data-a="coffee">استراحة قهوة</button></div>`;
+  }else{
+    c.innerHTML=head+`<div class="stats"><span>مهام منجزة<br><strong>${e.done}</strong></span><span>في الانتظار<br><strong>${e.pending}</strong></span></div>
+    <form id="f"><label for="task">المهمة لـ${esc(e.name)}</label><textarea id="task" data-for="${e.id}" placeholder="اكتب المهمة هنا…"></textarea>
+    <div class="chips">${e.tasks.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('')}</div>
+    <button class="go" type="submit">سلّم المهمة</button></form>`;
+    const ta=document.getElementById('task');ta.value=draft;
+    c.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{ta.value=e.tasks[b.dataset.i];ta.focus()}));
+    document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();const v=ta.value;ta.value='';assign(e,v)});
+  }
+  c.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>gather(b.dataset.a)));
+}
+document.getElementById('bMeet').addEventListener('click',()=>gather('meet'));
+document.getElementById('bCoffee').addEventListener('click',()=>gather('coffee'));
+document.getElementById('bRand').addEventListener('click',randomTask);
+
+setInterval(()=>{
+  if(event||document.hidden)return;
+  const idle=STAFF.filter(e=>!e.pending&&!e.away);if(!idle.length)return;
+  const e=pick(idle);
+  if(e!==Z&&Math.random()<.25){e.away=true;e.chain=e.chain.then(async()=>{setStatus(e,'يجيب قهوة');await walk(e,...CAFE[e.id]);say(e,'فنجان قهوة وأرجع',1600);await sleep(2200);await home(e);e.away=false;setStatus(e,'فاضي')})}
+  else say(e,pick(e.idle),2000);
+},6500);
+
+select(Z);
+log('افتتح مكتب زيانه، صباح الخير يا فريق');
+setTimeout(()=>say(Z,'هلا والله! اضغط على أي موظف',2600),600);
+}
+</script>
+</body>
+</html>
