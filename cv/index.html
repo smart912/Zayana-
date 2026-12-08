@@ -61,6 +61,24 @@ section.end{justify-content:flex-end}
 .item::before{content:"";position:absolute;inset-inline-start:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--org);box-shadow:0 0 12px var(--org)}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--org);border-radius:999px;padding:1px 11px;margin-bottom:6px}
 .tag.train{background:#9fc2ff}.tag.work{background:#ffd06a}
+.cert{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--org);background:rgba(244,165,106,.12);color:var(--org);font:600 14px Alexandria,Poppins,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.cert svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.cert:hover{background:var(--org);color:#1a1f33;transform:translateY(-2px)}
+.cert:focus-visible,.lb button:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 12px 16px;background:rgba(6,12,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);perspective:1400px}
+.lb.open{display:flex}
+.lb .stage{position:relative;max-width:min(94vw,1100px);max-height:calc(100svh - 190px);display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.paper{position:relative;transform-style:preserve-3d;border-radius:10px;background:#fff;padding:8px;box-shadow:0 0 0 3px var(--org),0 40px 90px rgba(0,0,0,.6);transition:transform .2s ease-out;cursor:zoom-in}
+.paper img{display:block;max-width:min(90vw,1080px);max-height:calc(100svh - 210px);width:auto;height:auto;border-radius:4px}
+.paper::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;background-position:var(--sh,100%) 0;pointer-events:none}
+.paper.fly{animation:fly 1s cubic-bezier(.2,.85,.25,1.1) both}
+@keyframes fly{0%{opacity:0;transform:translateZ(-900px) rotateY(-120deg) rotateX(25deg) scale(.4)}60%{opacity:1}100%{opacity:1;transform:none}}
+.lb.zoom .stage{overflow:auto;max-height:calc(100svh - 150px);display:block}.lb.zoom .paper{cursor:zoom-out;transform:none!important}.lb.zoom .paper img{max-width:none;max-height:none;width:min(1600px,190vw)}
+.cap{text-align:center;max-width:680px}.cap h3{font-size:clamp(17px,2.4vw,22px);color:#fff;text-shadow:0 2px 10px #060c1e}.cap div{color:var(--soft);font-size:14px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ctl button,.x{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 14px Alexandria,Poppins,sans-serif;cursor:pointer}
+.ctl span{font:600 13px Poppins,sans-serif;color:var(--soft);min-width:50px;text-align:center}
+.x{position:absolute;top:12px;inset-inline-end:12px;font-size:20px;padding:0}
 .item h3{font-size:clamp(18px,2.4vw,21px);font-weight:600}
 .org{color:var(--soft);font-size:15px}
 .when{font:600 14px Poppins,sans-serif;color:var(--org);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
@@ -102,6 +120,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
 <nav class="rail" id="rail" aria-label="Timeline"></nav>
 <main id="app"></main>
 <footer id="foot"></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt"><button class="x" id="lbx" type="button" aria-label="Close">✕</button><div class="stage" id="lbs"><div class="paper" id="lbp"><img id="lbi" alt=""></div></div><div class="cap"><h3 id="lbt"></h3><div id="lbo"></div></div><div class="ctl"><button type="button" id="lbprev"></button><span id="lbn"></span><button type="button" id="lbz"></button><button type="button" id="lbnext"></button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -109,41 +128,41 @@ const AVA="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBA
 const D={
 ar:{dir:'rtl',btn:'English',name:'زيانة الندابية',r1:'مطوّرة برمجيات',r2:'صانعة محتوى بالذكاء الاصطناعي',
 about:'مطوّرة برمجيات حاصلة على بكالوريوس تطوير البرمجيات، أجمع بين الخلفية التقنية والإبداع البصري. أسّستُ استوديو «زيان للتصميم بالذكاء الاصطناعي» وأنتج فيه الفيديوهات الإعلانية والتعليمية والأفلام القصيرة بأحدث أدوات الذكاء الاصطناعي، وأتولّى المشروع من الفكرة والسيناريو حتى التسليم للعميل.',
-facts:[['+50K','متابع للمحتوى'],['6','أدوات ذكاء اصطناعي'],['4','برامج تدريبية']],
+facts:[['+50K','متابع للمحتوى'],['6','أدوات ذكاء اصطناعي'],['6','برامج تدريبية']],
 hint:'مرّر للأسفل لبدء الرحلة',tags:{edu:'تعليم',train:'تدريب',work:'عمل'},
-rail:['البداية','2016','2022','2023','2024','الآن','المهارات','تواصل'],
+rail:['البداية','2016','2022','2023','2025','الآن','المهارات','تواصل'],
 stops:[
-{y:'2016',items:[{k:'edu',t:'دبلوم التعليم العام',o:'مدرسة عائشة أم المؤمنين',d:'2015 – 2016'}]},
-{y:'2022',items:[{k:'train',t:'تدريب في قسم الحاسب الآلي',o:'مستشفى سمائل',d:'7/2022 – 8/2022'},{k:'train',t:'برنامج تدريبي في صيانة الحاسب الآلي (الفورمات)',o:'تهيئة الأنظمة وصيانتها',d:'9/2022 – 11/2022'}]},
-{y:'2023',items:[{k:'edu',t:'بكالوريوس تطوير البرمجيات',o:'جامعة التقنية والعلوم التطبيقية – صحار',d:'2022 – 2023'},{k:'train',t:'تدريب في إدارة قسم القبول والتسجيل',o:'جامعة نزوى',d:'5/2023 – 6/2023'}]},
-{y:'2024',items:[{k:'train',t:'برنامج تدريبي في مهارات رياض الأطفال',o:'معهد البيان',d:'12/2024 – 1/2025'}]},
+{y:'2016',items:[{k:'edu',t:'دبلوم التعليم العام',o:'مدرسة عائشة أم المؤمنين',d:'2015 – 2016',c:'diploma'}]},
+{y:'2022',items:[{k:'train',t:'تدريب في قسم الحاسب الآلي',o:'مستشفى سمائل',d:'17/7/2022 – 25/8/2022',c:'samail'},{k:'train',t:'برنامج تدريبي في صيانة الحاسب الآلي (الفورمات)',o:'Talento — تهيئة الأنظمة وصيانتها',d:'8/11/2022 – 9/11/2022',c:'maintenance'}]},
+{y:'2023',items:[{k:'edu',t:'بكالوريوس تطوير البرمجيات',o:'جامعة التقنية والعلوم التطبيقية – صحار',d:'2022 – 2023',c:'graduation'},{k:'train',t:'تدريب في إدارة قسم القبول والتسجيل',o:'جامعة نزوى',d:'14/5/2023 – 8/6/2023',c:'nizwa'}]},
+{y:'2025',items:[{k:'train',t:'برنامج تدريبي في مهارات رياض الأطفال',o:'معهد البيان',d:'29/12/2024 – 9/1/2025',c:'preschool'},{k:'train',t:'دورة علم نفس الطفولة',o:'معهد البيان',d:'7/1/2025 – 8/1/2025',c:'child-psychology'},{k:'train',t:'دورة الذكاء الاصطناعي في التعليم وريادة الأعمال',o:'معهد البيان',d:'11/1/2025',c:'ai-education'}]},
 {y:'الآن',items:[{k:'work',t:'مؤسِّسة ومصمِّمة محتوى بالذكاء الاصطناعي',o:'زيان للتصميم بالذكاء الاصطناعي — عمل حر',d:'حتى الآن',ul:['إنتاج إعلانات وفيديوهات ترويجية وأفلام توعوية قصيرة لشركات ومؤسسات ومدارس في سلطنة عُمان.','كتابة السيناريو وتصميم الشخصيات والمشاهد وتوليدها بأدوات Google Flow وHiggsfield.','تصميم ملفات تعريفية وكتالوجات رقمية تفاعلية (Flipbook) للشركات.']}],stat:'متابع عبر المحتوى المُنتَج بالذكاء الاصطناعي'}],
 skills:'المهارات',ai:'مهارات الذكاء الاصطناعي',aiL:['إنتاج الفيديو بالذكاء الاصطناعي','هندسة الأوامر Prompt','توليد الصور والشخصيات','التعليق الصوتي الذكي','كتابة السيناريو والقصص','موشن جرافيك'],
 tech:'المهارات التقنية',techL:['تطوير البرمجيات وصفحات الويب','صيانة الحاسب الآلي وتهيئة الأنظمة','تصميم الملفات التعريفية والكتالوجات','برامج Microsoft Office'],
 soft:'المهارات الشخصية',softL:['العمل ضمن فريق','القيادة','إدارة الوقت','حل المشكلات','طلاقة التواصل والإلقاء'],
 langs:'اللغات',langL:[['العربية','اللغة الأم',100],['الإنجليزية','جيد جداً',78]],
-contact:'لنتواصل',copy:'نسخ',copied:'تم ✓',dob:'تاريخ الميلاد: 30/1/1998',foot:'سيرة ذاتية تفاعلية · زيانة الندابية'},
+contact:'لنتواصل',cert:'الشهادة',close:'إغلاق',zoom:'تكبير',prev:'السابقة',next:'التالية',of:'من',copy:'نسخ',copied:'تم ✓',dob:'تاريخ الميلاد: 30/1/1998',foot:'سيرة ذاتية تفاعلية · زيانة الندابية'},
 en:{dir:'ltr',btn:'العربية',name:'Zayana Al-Nadabi',r1:'Software Developer',r2:'AI Content Creator',
 about:'Software developer with a Bachelor’s in Software Development, combining a technical background with visual creativity. Founder of Zayan AI Design Studio, where I produce ads, educational videos and short films with the latest AI tools, taking each project from idea and script to final client delivery.',
-facts:[['+50K','followers'],['6','AI tools'],['4','training programs']],
+facts:[['+50K','followers'],['6','AI tools'],['6','training programs']],
 hint:'Scroll to start the journey',tags:{edu:'Education',train:'Training',work:'Work'},
-rail:['Start','2016','2022','2023','2024','Now','Skills','Contact'],
+rail:['Start','2016','2022','2023','2025','Now','Skills','Contact'],
 stops:[
-{y:'2016',items:[{k:'edu',t:'General Education Diploma',o:'Aisha Umm Al-Mu’minin School',d:'2015 – 2016'}]},
-{y:'2022',items:[{k:'train',t:'Computer Department Training',o:'Samail Hospital',d:'7/2022 – 8/2022'},{k:'train',t:'Computer Maintenance Training (Formatting)',o:'System setup & maintenance',d:'9/2022 – 11/2022'}]},
-{y:'2023',items:[{k:'edu',t:'Bachelor’s in Software Development',o:'University of Technology and Applied Sciences – Sohar',d:'2022 – 2023'},{k:'train',t:'Admission & Registration Department Training',o:'University of Nizwa',d:'5/2023 – 6/2023'}]},
-{y:'2024',items:[{k:'train',t:'Kindergarten Skills Training Program',o:'Al-Bayan Institute',d:'12/2024 – 1/2025'}]},
+{y:'2016',items:[{k:'edu',t:'General Education Diploma',o:'Aisha Umm Al-Mu’minin School',d:'2015 – 2016',c:'diploma'}]},
+{y:'2022',items:[{k:'train',t:'Computer Department Training',o:'Samail Hospital',d:'17/7/2022 – 25/8/2022',c:'samail'},{k:'train',t:'Computer Maintenance Training (Formatting)',o:'Talento — system setup & maintenance',d:'8/11/2022 – 9/11/2022',c:'maintenance'}]},
+{y:'2023',items:[{k:'edu',t:'Bachelor’s in Software Development',o:'University of Technology and Applied Sciences – Sohar',d:'2022 – 2023',c:'graduation'},{k:'train',t:'Admission & Registration Department Training',o:'University of Nizwa',d:'14/5/2023 – 8/6/2023',c:'nizwa'}]},
+{y:'2025',items:[{k:'train',t:'Kindergarten Skills Training Program',o:'Al-Bayan Institute',d:'29/12/2024 – 9/1/2025',c:'preschool'},{k:'train',t:'Childhood Psychology Course',o:'Al-Bayan Institute',d:'7/1/2025 – 8/1/2025',c:'child-psychology'},{k:'train',t:'AI in Education & Entrepreneurship Course',o:'Al-Bayan Institute',d:'11/1/2025',c:'ai-education'}]},
 {y:'Now',items:[{k:'work',t:'Founder & AI Content Designer',o:'Zayan AI Design Studio — Freelance',d:'Present',ul:['Produce ads, promo videos and awareness short films for companies, institutions and schools in Oman.','Write scripts and design characters and scenes, generated with Google Flow and Higgsfield.','Design interactive digital company profiles and catalogs (flipbooks).']}],stat:'followers grown with AI-produced content'}],
 skills:'Skills',ai:'AI Skills',aiL:['AI Video Production','Prompt Engineering','AI Image & Character Design','AI Voice-over','Scriptwriting & Storyboarding','Motion Graphics'],
 tech:'Technical Skills',techL:['Software & web development','Computer maintenance & OS setup','Company profiles & catalog design','Microsoft Office'],
 soft:'Soft Skills',softL:['Teamwork','Leadership','Time management','Problem solving','Communication'],
 langs:'Languages',langL:[['Arabic','Native',100],['English','Very good',78]],
-contact:'Let’s talk',copy:'Copy',copied:'Copied ✓',dob:'Date of birth: 30/01/1998',foot:'Interactive résumé · Zayana Al-Nadabi'}};
-const ICON={phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',ig:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>'};
+contact:'Let’s talk',cert:'Certificate',close:'Close',zoom:'Zoom',prev:'Previous',next:'Next',of:'of',copy:'Copy',copied:'Copied ✓',dob:'Date of birth: 30/01/1998',foot:'Interactive résumé · Zayana Al-Nadabi'}};
+const ICON={cert:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 7h8M8 10.5h5"/><circle cx="15.5" cy="16" r="3"/><path d="m13.8 18.5-.8 3.5 2.5-1.3 2.5 1.3-.8-3.5"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',ig:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>'};
 let lang='ar';try{lang=localStorage.getItem('cv-lang')||'ar'}catch(e){}
 const app=document.getElementById('app'),rail=document.getElementById('rail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function item(L,i){return `<div class="item"><span class="tag ${i.k}">${L.tags[i.k]}</span><h3>${i.t}</h3><div class="org">${i.o}</div><div class="when">${i.d}</div>${i.ul?'<ul>'+i.ul.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}</div>`}
+function item(L,i){return `<div class="item"><span class="tag ${i.k}">${L.tags[i.k]}</span><h3>${i.t}</h3><div class="org">${i.o}</div><div class="when">${i.d}</div>${i.c?`<button type="button" class="cert" data-c="${i.c}">${ICON.cert}${L.cert}</button>`:''}${i.ul?'<ul>'+i.ul.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}</div>`}
 function render(){
   const L=D[lang],h=document.documentElement;h.lang=lang;h.dir=L.dir;
   document.getElementById('lang').textContent=L.btn;
@@ -163,6 +182,21 @@ function render(){
   document.getElementById('foot').textContent=L.foot;
   observe();window.dispatchEvent(new Event('cv-render'));
 }
+const lb=document.getElementById('lb'),lbp=document.getElementById('lbp'),lbi=document.getElementById('lbi');let ci=0,last=null;
+function certs(){const o=[];D[lang].stops.forEach(s=>s.items.forEach(i=>{if(i.c)o.push(i)}));return o}
+function show(k){const all=certs(),L=D[lang];ci=(k+all.length)%all.length;const c=all[ci];lb.classList.remove('zoom');
+  lbi.src='certs/'+c.c+'.jpg';lbi.alt=c.t;document.getElementById('lbt').textContent=c.t;document.getElementById('lbo').textContent=c.o+' · '+c.d;
+  document.getElementById('lbn').textContent=(ci+1)+' / '+all.length;document.getElementById('lbprev').textContent=L.prev;document.getElementById('lbnext').textContent=L.next;document.getElementById('lbz').textContent=L.zoom;document.getElementById('lbx').setAttribute('aria-label',L.close);
+  lbp.style.transform='';if(!reduce){lbp.classList.remove('fly');void lbp.offsetWidth;lbp.classList.add('fly')}}
+function openCert(id){last=document.activeElement;const k=certs().findIndex(i=>i.c===id);lb.classList.add('open');document.body.style.overflow='hidden';show(k);document.getElementById('lbx').focus()}
+function closeCert(){lb.classList.remove('open','zoom');document.body.style.overflow='';if(last&&last.focus)last.focus()}
+app.addEventListener('click',e=>{const b=e.target.closest('.cert');if(b)openCert(b.dataset.c)});
+document.getElementById('lbx').onclick=closeCert;lb.addEventListener('click',e=>{if(e.target===lb)closeCert()});
+document.getElementById('lbprev').onclick=()=>show(ci-1);document.getElementById('lbnext').onclick=()=>show(ci+1);
+let swiped=false;const zt=()=>{if(swiped){swiped=false;return}lb.classList.toggle('zoom')};document.getElementById('lbz').onclick=zt;lbp.addEventListener('click',zt);
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeCert();const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight')show(ci+(rtl?-1:1));if(e.key==='ArrowLeft')show(ci+(rtl?1:-1))});
+lb.addEventListener('pointermove',e=>{if(reduce||lb.classList.contains('zoom'))return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;lbp.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`;lbp.style.setProperty('--sh',(50-x*120)+'%')});
+let sx0=null;lb.addEventListener('pointerdown',e=>{sx0=e.clientX});lb.addEventListener('pointerup',e=>{if(sx0===null||lb.classList.contains('zoom'))return;const d=e.clientX-sx0;sx0=null;if(Math.abs(d)>60){swiped=true;setTimeout(()=>swiped=false,300);const rtl=document.documentElement.dir==='rtl';show(ci+((d<0)!==rtl?1:-1))}});
 let io;
 function observe(){
   if(io)io.disconnect();
