@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب زيانه</title>
-<meta name="claude:search" content="مكتب تفاعلي مرسوم فيه زيانه المديرة وأربعة موظفين بلبس عماني: مبرمج ومصممة وكاتب وباحثة. تضغط على أي موظف وتعطيه مهمة، فيروح لمكتب المديرة ويرجع يشتغل وتطلع فقاعات تبين خطواته، ثم يسلّم النتيجة في صندوق التسليم. فيه اجتماع للفريق واستراحة قهوة. شبيه بألعاب المكاتب الافتراضية ومكاتب وكلاء الذكاء الاصطناعي.">
+<meta name="claude:search" content="مكتب تفاعلي مرسوم فيه زيانه المديرة وأربعة موظفين بلبس عماني: مبرمج ومصممة وكاتب وباحثة. تضغط على أي موظف وتعطيه مهمة، فيروح لمكتب المديرة ويرجع يشتغل وتطلع فقاعات تبين خطواته، ثم يسلّم النتيجة في صندوق التسليم. كل موظف يسوي مهمته فعلاً عن طريق Claude: كود، رسمة SVG، نص، أو ملخص بحث. فيه اجتماع للفريق واستراحة قهوة. شبيه بألعاب المكاتب الافتراضية ومكاتب وكلاء الذكاء الاصطناعي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap">
 <style>
@@ -77,6 +77,13 @@ textarea:focus-visible{outline:3px solid var(--gold);border-color:transparent}
 .out li{border-inline-start:4px solid var(--gold);padding:4px 10px;background:var(--bg);border-radius:8px}
 .out .t{font-weight:700}.out .m{font-size:13px;color:var(--soft)}
 .empty{color:var(--soft);margin:0}
+.out .body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;margin:4px 0}
+.out .body.code{direction:ltr;text-align:left;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--card);border-radius:6px;padding:6px 8px}
+.out img[hidden]{display:none}
+.out img{display:block;width:100%;max-width:320px;background:#fff;border-radius:8px;border:1px solid var(--line);margin:6px 0}
+.out .acts{display:flex;gap:8px;align-items:center}.out .acts button{min-height:34px;font-size:13px;padding:0 12px;border-width:1.5px}
+.mode{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;background:var(--line)}
+.mode.on{background:var(--green);color:#fff}
 .log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:3px}
 .log time{color:var(--soft);margin-inline-end:6px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.who svg{animation:none!important}.bub,.prog i{transition:none}}
@@ -88,6 +95,7 @@ textarea:focus-visible{outline:3px solid var(--gold);border-color:transparent}
   <div>
     <h1>مكتب زيانه</h1>
     <p class="sub">اضغط على أي موظف، عطه مهمة، وشوفه يشتغل.</p>
+    <span class="mode" id="mode">وضع تجريبي</span>
   </div>
   <div class="bar">
     <button id="bMeet" type="button">اجتماع الفريق</button>
@@ -133,7 +141,7 @@ textarea:focus-visible{outline:3px solid var(--gold);border-color:transparent}
         <ellipse cx="500" cy="607" rx="70" ry="12" fill="#000" opacity=".07"/>
       </svg>
     </div>
-    <p class="note">نسخة تجريبية: الموظفين هنا يشتغلون بسيناريو جاهز، وما في ذكاء اصطناعي حقيقي وراهم. الخطوة الجاية نربط كل موظف بوكيل Claude حقيقي.</p>
+    <p class="note" id="note">كل موظف مربوط بـ Claude ويسوي الشغل فعلاً. أول مرة تعطي مهمة، Claude بيطلب موافقتك. شمسة ما عندها إنترنت، فتبحث من معرفتها وتنبهك على اللي يحتاج تأكيد.</p>
   </div>
   <div class="side">
     <section class="box" id="card" aria-live="polite"></section>
@@ -155,21 +163,25 @@ const STAFF=[
  {id:'s',name:'سالم',role:'المبرمج',robe:'#f6f2ea',hem:'#e9e2d4',trim:'#c8102e',cap:'#fff',desk:[19,60],
   steps:['يقرا المطلوب','يكتب الكود','يجرّب ويصلّح','يرتّب ويسلّم'],
   tasks:['صفحة ترحيب لمشروع زيانه','لعبة صغيرة للأطفال','إصلاح زر ما يشتغل'],
+  how:'تكتب كود حقيقي شغّال (HTML وCSS وJavaScript في ملف واحد إذا ما انطلب غيره) مع سطرين شرح قبله. إذا المهمة كبيرة سلّم أصغر نسخة شغّالة منها. حد أقصى ١٢٠ سطر كود.',code:1,
   idle:['الكود نظيف اليوم','وين الشاحن حقي؟','بس هالسطر وأخلص'],
   res:t=>`جهّزت «${t}»: كتبت الكود، جربته على الجوال والكمبيوتر، وصلّحت خطأين صغار. كله شغّال.`},
  {id:'m',name:'ميثاء',role:'المصممة',f:1,robe:'#7b4bb3',hem:'#e3a72f',trim:'#f4c84a',scarf:'#d9457a',desk:[81,60],
   steps:['تجمع أفكار','ترسم مسودة','تختار الألوان','تلمّع التصميم'],
   tasks:['شعار لمقهى في مطرح','ملصق لليوم الوطني','ألوان لتطبيق جديد'],
+  how:'تشرح فكرة التصميم والألوان في ٣ أسطر قصيرة، ثم ترسم التصميم نفسه: رسمة SVG واحدة كاملة تبدأ بـ <svg وتنتهي بـ </svg>، فيها viewBox، بدون صور أو خطوط خارجية وبدون سكربت. خلّ الرسمة بسيطة وأنيقة.',svg:1,
   idle:['هالدرجة من الأحمر تجنن','أحتاج إلهام… والقهوة','خط جديد عجبني'],
   res:t=>`خلصت «${t}»: ٣ مسودات، اخترت الأحلى بألوان دافية مثل غروب مطرح، وجهّزتها بمقاسين.`},
  {id:'k',name:'خالد',role:'كاتب المحتوى',robe:'#f6f2ea',hem:'#e9e2d4',trim:'#2f6db3',cap:'#2f6db3',desk:[19,92],
   steps:['يفكر بالعنوان','يكتب المسودة','يراجع اللغة','يضبط الخاتمة'],
   tasks:['منشور انستقرام عن الحلوى العمانية','رسالة ترحيب للعملاء','قصة قصيرة للأطفال'],
+  how:'تكتب النص النهائي نفسه جاهز للنشر: عنوان، ثم المحتوى، ثم خاتمة. حد أقصى ٢٥٠ كلمة.',
   idle:['عندي عنوان ولا أروع','الكلمة الحلوة تفتح القلوب','شوي وأخلص الفقرة'],
   res:t=>`كتبت «${t}»: عنوان يشد، ثلاث فقرات قصيرة، وخاتمة فيها دعوة للتفاعل. راجعت الإملاء مرتين.`},
  {id:'h',name:'شمسة',role:'الباحثة',f:1,robe:'#e0792b',hem:'#0f8a43',trim:'#fff3c4',scarf:'#1f7a7a',desk:[81,92],
   steps:['تدوّر في المصادر','تقارن المعلومات','تتأكد من الأرقام','تكتب الملخص'],
   tasks:['أفضل أوقات زيارة الجبل الأخضر','مقارنة بين ٣ برامج تصميم','أفكار مشاريع صغيرة'],
+  how:'تسلّم ملخص بحث من ٤ إلى ٦ نقاط مرتبة. ما عندك إنترنت: اعتمد على معرفتك، ولا تخترع أرقام ولا مصادر ولا روابط، وقل بوضوح في سطر أخير وش يحتاج تأكيد من مصدر حديث. حد أقصى ٢٥٠ كلمة.',
   idle:['لقيت مصدر ممتاز','الأرقام لازم تتأكد','خلني أدوّر أكثر'],
   res:t=>`بحثت عن «${t}»: جمعت ٥ مصادر، قارنت بينها، وطلعت بملخص من ٤ نقاط مع أهم الأرقام.`}
 ];
@@ -242,29 +254,73 @@ function assign(e,t){
   if(selected===e)renderCard();
   e.chain=e.chain.then(()=>doTask(e,t)).catch(err=>console.error(err));
 }
+let AI=null,aiOff=false;
+function setMode(){
+  const on=AI&&!aiOff,m=document.getElementById('mode');
+  m.textContent=on?'متصلين بـ Claude':'وضع تجريبي';m.className='mode'+(on?' on':'');
+  if(!on)document.getElementById('note').textContent='وضع تجريبي: النتائج هنا نصوص جاهزة. افتح الصفحة داخل Claude عشان يشتغل الموظفين صدق.';
+}
+setMode();
+try{if(window.claude&&claude.use)claude.use('sample').then(s=>{AI=s;setMode()},()=>{})}catch(_){}
+function brief(e,t){
+  return `أنت ${e.name}، ${e.role} في «مكتب زيانه»، فريق عماني صغير مديرته زيانه.
+${e.how}${e.code?'\nحط الكود بين ``` و ```.':''}
+المهمة من زيانه: «${t}»
+سلّم الشغل نفسه مباشرة، مو وصف له. اكتب بالعربي بلمسة عمانية خفيفة وواضحة، بدون مقدمات ولا تحيات طويلة. لا تستخدم ** ولا # للتنسيق؛ استخدم أسطر وشرطات بسيطة.`;
+}
 async function doTask(e,t){
   while(e.away)await sleep(400);
   setStatus(e,'رايح لزيانه','busy');
   await walk(e,...RECV[e.id]);
   say(e,'أبشري يا زيانه!',1600);await sleep(900);
   say(Z,'الله يعطيك العافية',1600);await sleep(1300);
+  const box=newOut(e,t),live=AI&&!aiOff;
+  let res=null,err=null;
+  const job=live?AI(brief(e,t),{onText:({text})=>box.set(text)}).then(r=>res=r.text||'',x=>err=x):null;
   await home(e);
   e.el.classList.add('working');
-  for(let i=0;i<e.steps.length;i++){
-    setStatus(e,e.steps[i],'busy');say(e,e.steps[i]+'…',2200);
-    e.bar.style.width=((i+1)/e.steps.length*100)+'%';
-    await sleep(RM?900:2400);
+  for(let i=0;live?(res===null&&err===null):i<e.steps.length;i++){
+    const st=e.steps[i%e.steps.length];
+    setStatus(e,st,'busy');say(e,st+'…',2200);
+    e.bar.style.width=Math.min(90,(i+1)*(live?16:25))+'%';
+    await (live?Promise.race([sleep(2400),job]):sleep(RM?900:2400));
   }
-  e.el.classList.remove('working');e.bar.style.width='0';
-  e.done++;e.pending--;say(e,'خلصت!',1800);
+  e.el.classList.remove('working');e.bar.style.width='0';e.pending--;
+  if(err&&err.code==='not_granted'){aiOff=true;setMode()}
+  if(err&&err.code!=='not_granted'){
+    box.fail(err.code==='rate_limited'?'الضغط عالي على Claude الحين، جرب بعد شوي.':'ما قدرت أخلص المهمة، صار خطأ. جرب مرة ثانية.');
+    say(e,'تعطلت، أعتذر',2000);setStatus(e,'فاضي');log(`${e.name} ما قدر يخلص: ${t}`);return;
+  }
+  if(!live||err){box.set(e.res(t)+'\n(نتيجة تجريبية)')}
+  box.done();e.done++;say(e,'خلصت!',1800);
   setStatus(e,e.pending?'عنده مهام في الانتظار':'فاضي','ok');
-  deliver(e,t);log(`${e.name} سلّم: ${t}`);
+  log(`${e.name} سلّم: ${t}`);
 }
-function deliver(e,t){
+const clean=x=>x.replace(/\*\*/g,'').replace(/^#+\s*/gm,'');
+function newOut(e,t){
   document.getElementById('outEmpty').hidden=true;
   const li=document.createElement('li');
-  li.innerHTML=`<div class="t">${esc(e.name)} · ${esc(t)}</div><div>${esc(e.res(t))}</div><div class="m">${now()}</div>`;
+  li.innerHTML=`<div class="t"></div><img alt="" hidden><div class="parts"><div class="body">يشتغل…</div></div><div class="acts"><button type="button" hidden>نسخ</button><span class="m"></span></div>`;
+  li.querySelector('.t').textContent=`${e.name} · ${t}`;
+  li.querySelector('.m').textContent=now();
   document.getElementById('out').prepend(li);
+  const parts=li.querySelector('.parts'),img=li.querySelector('img'),cp=li.querySelector('button');
+  let full='';
+  cp.addEventListener('click',()=>{navigator.clipboard.writeText(full).then(()=>cp.textContent='انتسخ',()=>cp.textContent='ما قدرت أنسخ')});
+  return{
+    set(text){
+      full=text;let shown=text;
+      if(e.svg){shown=text.replace(/```[a-z]*\n?/gi,'');const k=shown.search(/<svg/i);if(k>=0)shown=shown.slice(0,k)}
+      parts.replaceChildren(...shown.split(/```[a-zA-Z]*\n?/).map((seg,i)=>{const d=document.createElement('div');d.className='body'+(i%2?' code':'');d.textContent=i%2?seg.replace(/\n$/,''):clean(seg).trim();return d}).filter(d=>d.textContent));
+    },
+    done(){
+      cp.hidden=false;
+      const m=e.svg&&full.match(/<svg[\s\S]*?<\/svg>/i);
+      if(m){let svg=m[0];if(!/xmlns=/.test(svg))svg=svg.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+        img.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));img.alt=`تصميم ميثاء: ${t}`;img.hidden=false}
+    },
+    fail(msg){parts.replaceChildren(Object.assign(document.createElement('div'),{className:'body',textContent:msg}))}
+  };
 }
 
 async function gather(kind){
@@ -304,7 +360,7 @@ function renderCard(){
   const keep=document.getElementById('task');const draft=keep&&keep.dataset.for===e.id?keep.value:'';
   const head=`<div class="who-head"><div class="av">${fig(e)}</div><div><h3>${esc(e.name)}</h3><div class="role">${esc(e.role)}</div><span class="pill">${esc(e.status)}</span></div></div>`;
   if(e===Z){
-    c.innerHTML=head+`<p>زيانه توزع الشغل وتتابع الفريق. اختر أي موظف من المكتب عشان تعطيه مهمة، أو خلّها تجمع الفريق.</p>
+    c.innerHTML=head+`<p>زيانه توزع الشغل وتتابع الفريق، وكل موظف يسوي مهمته عن طريق Claude. اختر أي موظف من المكتب عشان تعطيه مهمة، أو خلّها تجمع الفريق.</p>
     <div class="stats"><span>مهام منجزة<br><strong>${STAFF.reduce((a,s)=>a+s.done,0)}</strong></span><span>في الشغل الحين<br><strong>${STAFF.reduce((a,s)=>a+s.pending,0)}</strong></span></div>
     <div class="row"><button type="button" class="go" data-a="meet">اجتماع الفريق</button><button type="button" data-a="coffee">استراحة قهوة</button></div>`;
   }else{
